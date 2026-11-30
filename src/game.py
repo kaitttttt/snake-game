@@ -1,5 +1,6 @@
 import pygame
-from config import SCREEN_WIDTH, SNAKE_SPEED
+from config import SCREEN_WIDTH, SCREEN_HEIGHT, SNAKE_SPEED
+from food import generate_random_food_position
 
 
 class Game:
@@ -7,11 +8,14 @@ class Game:
         pygame.init()
 
         self.screen = pygame.display.set_mode(
-            (SCREEN_WIDTH, 480)
+            (SCREEN_WIDTH, SCREEN_HEIGHT)
         )
 
         pygame.display.set_caption("Snake Eater")
         self.clock = pygame.time.Clock()
+
+        self.food_position = generate_random_food_position()
+        print("Координаты еды:", self.food_position)
 
     def run(self):
         self.init()
