@@ -1,5 +1,5 @@
 import pygame
-from config import SCREEN_WIDTH, SCREEN_HEIGHT, SNAKE_SPEED
+from config import SCREEN_WIDTH, SCREEN_HEIGHT, SNAKE_SPEED, CELL_SIZE
 from food import generate_random_food_position
 
 
@@ -28,6 +28,19 @@ class Game:
                     running = False
 
             self.screen.fill((0, 0, 0))
+
+            # Отображение еды
+            pygame.draw.rect(
+                self.screen,
+                (255, 0, 0),
+                (
+                    self.food_position[0],
+                    self.food_position[1],
+                    CELL_SIZE,
+                    CELL_SIZE
+                )
+            )
+
             pygame.display.update()
 
             self.clock.tick(SNAKE_SPEED)
